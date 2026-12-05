@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+data/input_reports/*
+data/output_results/*
+!data/*/.gitkeep

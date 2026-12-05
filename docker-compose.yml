@@ -1,0 +1,41 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: fin-ollama
+    restart: unless-stopped
+    environment:
+      - DEFAULT_MODEL=${DEFAULT_MODEL:-qwen3.5:4b}
+    entrypoint: ["/bin/bash", "/ollama-entrypoint.sh"]
+    volumes:
+      - ollama_models:/root/.ollama
+      - ./ollama-entrypoint.sh:/ollama-entrypoint.sh:ro
+    ports:
+      - "11434:11434"
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 10s
+
+  app:
+    build: .
+    container_name: fin-app
+    restart: unless-stopped
+    environment:
+      - DEFAULT_MODEL=${DEFAULT_MODEL:-qwen3.5:4b}
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://ollama:11434}
+    # Lets "http://host.docker.internal:11434" work on Linux too (already works on Windows/Mac).
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data/input_reports:/app/data/input_reports
+      - ./data/output_results:/app/data/output_results
+      - ./data/rubrics:/app/data/rubrics
+    depends_on:
+      - ollama
+
+volumes:
+  ollama_models:
