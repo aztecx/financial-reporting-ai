@@ -10,7 +10,7 @@ import batch_processor as bp
 import ollama_client as oc
 import report_parser as rp
 
-st.set_page_config(page_title="Financial Report AI", page_icon="📊", layout="wide")
+st.set_page_config(page_title="Boyang Experinment Playground for Financial Report AI", page_icon="", layout="wide")
 
 DEFAULT_SYSTEM = "你是一位资深的中国A股证券分析师和会计学研究专家，擅长基于上市公司年度报告进行客观、严谨的投资价值评估。只依据报告内容作答，不要编造数据。"
 DEFAULT_RUBRIC = """请阅读下面的上市公司财务报告，并按以下维度进行评分（0-100分，分数越高越好）：
@@ -83,7 +83,7 @@ with st.sidebar:
     if max_chars * 1.5 > num_ctx:
         st.caption("⚠️ Max characters may exceed the context window; consider raising num_ctx.")
 
-st.title("📊 Chinese Financial Report AI Scorer")
+st.title("Boyang Experinment Playground for Financial Report AI")
 tab1, tab2, tab3 = st.tabs(["🧪 Single Report Lab", "🏭 Batch Processing", "🏆 Results Explorer"])
 
 # ───────────────────────── Tab 1 ─────────────────────────

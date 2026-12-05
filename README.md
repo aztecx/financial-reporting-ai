@@ -1,4 +1,4 @@
-# 📊 Financial Report AI — local scoring of Chinese annual reports
+# Financial Report AI — local scoring of Chinese annual reports
 
 A private, offline research tool: drop Chinese `.txt` annual reports in a folder, and a local AI model (via [Ollama](https://ollama.com)) scores them. Nothing leaves your computer (except the one-time model download).
 
@@ -9,7 +9,7 @@ Install **Docker Desktop** (Windows/Mac) from <https://www.docker.com/products/d
 ## 2. Start
 
 ```bash
-git clone <this-repository-url> financial-reporting-ai
+git clone https://github.com/aztecx/financial-reporting-ai.git financial-reporting-ai
 cd financial-reporting-ai
 docker compose up -d
 ```

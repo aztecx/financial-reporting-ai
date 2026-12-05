@@ -34,6 +34,10 @@ services:
       - ./data/input_reports:/app/data/input_reports
       - ./data/output_results:/app/data/output_results
       - ./data/rubrics:/app/data/rubrics
+      - ./app.py:/app/app.py
+      - ./ollama_client.py:/app/ollama_client.py
+      - ./report_parser.py:/app/report_parser.py
+      - ./batch_processor.py:/app/batch_processor.py
     depends_on:
       - ollama
 
